@@ -8,7 +8,7 @@ namespace SameApi.Business.Post.Query
 {
     public class GetAllPostQuery : IRequest<List<PostResponse>>
     {
-        public string userId;
+        public required string userId;
     }
     public class GetAllPostQueryHandler : IRequestHandler<GetAllPostQuery, List<PostResponse>>
     {
@@ -35,10 +35,8 @@ namespace SameApi.Business.Post.Query
 
             var candidates = followedIds.Count == 0 ? await _apiSameUnitOfWork.PostRepository.GetRecentPostsAsync(since, PoolPerChunk) 
                                                     : await _apiSameUnitOfWork.PostRepository.GetRecentPostsByAuthorsAsync(followedIds, since, PoolPerChunk);
-            var page = candidates
-                .Take(PageSize)
-                .ToList();
 
+            var page = candidates.Take(PageSize).ToList();
 
             return _mapper.Map<List<PostResponse>>(page);
         }
