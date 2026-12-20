@@ -9,6 +9,7 @@
         public string? Text { get; set; }
         public string? ImageUrl { get; set; }
         public int CommentsCount { get; set; }
+        public int LikesCount { get; set; }
         public bool IsDeleted { get; set; }
         public DateTime? CreatedAt { get; set; }
     }
