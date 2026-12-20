@@ -19,6 +19,7 @@ namespace SameApi.Db
             services.AddScoped<IPostRepository, PostRepository>();
             services.AddScoped<ICommentRepository, CommentRepository>();
             services.AddScoped<ICommunityRepository, CommunityRepository>();
+            services.AddScoped<ILikeRepository, LikeRepository> ();
 
             services.AddScoped<IApiSameUnitOfWork, SameApiUnitOfWork>();
 
