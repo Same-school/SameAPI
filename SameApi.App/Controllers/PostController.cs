@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SameApi.Business.Comment.Command;
 using SameApi.Business.Post.Command;
 using SameApi.Business.Post.Query;
 
@@ -55,10 +56,35 @@ namespace SameApi.App.Controllers
             return post is null ? NotFound() : Ok(post);
         }
 
-        [HttpPatch("delete")]
-        public async Task<IActionResult> DeletePost([FromBody] DeletePostCommand command, CancellationToken ct)
+        [HttpPatch("{postId}/delete")]
+        public async Task<IActionResult> DeletePost(string postId, CancellationToken ct)
         {
-            await _mediator.Send(command, ct);
+            var uid = User.FindFirst("user_id")?.Value;
+            if (uid is null)
+                return Unauthorized();
+
+            await _mediator.Send(new DeletePostCommand { PostId = postId}, ct);
+            return Ok();
+        }
+
+        [HttpPatch("{postId}/like")]
+        public async Task<IActionResult> LikePost(string postId, CancellationToken ct)
+        {
+            var uid = User.FindFirst("user_id")?.Value;
+            if (uid is null)
+                return Unauthorized();
+
+            await _mediator.Send(new LikePostCommand { PostId = postId, Uid = uid }, ct);
+            return Ok();
+        }
+        [HttpPatch("{postId}/unlike")]
+        public async Task<IActionResult> UnlikePost(string postId, CancellationToken ct)
+        {
+            var uid = User.FindFirst("user_id")?.Value;
+            if (uid is null)
+                return Unauthorized();
+
+            await _mediator.Send(new UnlikePostCommand { PostId = postId, Uid = uid }, ct);
             return Ok();
         }
     }

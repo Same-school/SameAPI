@@ -34,7 +34,7 @@ namespace SameApi.Db.Repository.Implementation
                 });
                 tx.Update(postRef, new Dictionary<string, object>
                 {
-                    ["likesCount"] = FieldValue.Increment(1)
+                    ["likeCount"] = FieldValue.Increment(1)
                 });
             });
         }
@@ -55,7 +55,7 @@ namespace SameApi.Db.Repository.Implementation
                 tx.Delete(likeRef);
                 tx.Update(postRef, new Dictionary<string, object>
                 {
-                    ["likesCount"] = FieldValue.Increment(-1)
+                    ["likeCount"] = FieldValue.Increment(-1)
                 });
             });
         }
