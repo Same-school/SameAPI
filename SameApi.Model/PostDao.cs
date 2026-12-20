@@ -34,5 +34,9 @@ namespace SameApi.Model
 
         [FirestoreProperty("isDeleted")]
         public bool IsDeleted { get; set; }
+
+        [FirestoreProperty("likeCount")]
+        public int? LikesCount { get; set; }
+
     }
 }
