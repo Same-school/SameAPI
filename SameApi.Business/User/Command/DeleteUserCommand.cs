@@ -6,7 +6,7 @@ namespace SameApi.Business.User.Command
 {
     public class DeleteUserCommand : IRequest<string>
     {
-        public string Id { get; set; }
+        public required string Id { get; set; }
     }
     public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, string>
     {

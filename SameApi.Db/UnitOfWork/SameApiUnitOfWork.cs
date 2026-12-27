@@ -13,18 +13,22 @@ namespace SameApi.Db.UnitOfWork
         public ICommentRepository CommentRepository { get; }
         public ICommunityRepository CommunityRepository { get; }
 
+        public ILikeRepository LikeRepository { get; }
+
         public SameApiUnitOfWork(
             IApiSameDbContext context,
             IUserRepository userRepository,
             IPostRepository postRepository,
             ICommentRepository commentRepository,
-            ICommunityRepository communityRepository)
+            ICommunityRepository communityRepository,
+            ILikeRepository likeRepository)
         {
             Context = context;
             UserRepository = userRepository;
             PostRepository = postRepository;
             CommentRepository = commentRepository;
             CommunityRepository = communityRepository;
+            LikeRepository = likeRepository;
         }
     }
 }
