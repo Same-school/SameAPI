@@ -10,6 +10,7 @@ namespace SameApi.Db.UnitOfWork
         IPostRepository PostRepository { get; }
         ICommentRepository CommentRepository { get; }
         ICommunityRepository CommunityRepository { get; }
+        ILikeRepository LikeRepository { get; }
         //Task<int> SaveChangesAsync();
 
     }
