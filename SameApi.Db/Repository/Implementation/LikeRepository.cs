@@ -59,5 +59,15 @@ namespace SameApi.Db.Repository.Implementation
                 });
             });
         }
+
+        public async Task<HashSet<string>> GetLikedAsync(string userId, IEnumerable<string> postIds, CancellationToken ct)
+        {
+            var db = Collection.Database;
+            var refs = postIds.Select(id => db.Collection("likes").Document($"{userId}_{id}")).ToList();
+            if (refs.Count == 0) return [];
+
+            var snaps = await db.GetAllSnapshotsAsync(refs, ct);
+            return snaps.Where(s => s.Exists).Select(s => s.GetValue<string>("postId")).ToHashSet();
+        }
     }
 }

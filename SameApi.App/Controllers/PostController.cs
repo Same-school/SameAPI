@@ -31,13 +31,13 @@ namespace SameApi.App.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetFeed()
+        public async Task<IActionResult> GetFeed(string? cursor, int size = 20)
         {
             var uid = User.FindFirst("user_id")?.Value;
             if (uid is null)
                 return Unauthorized();
 
-            var post = await _mediator.Send(new GetAllPostQuery { userId = uid});
+            var post = await _mediator.Send(new GetForYouFeedQuery { UserId = uid, Cursor = cursor, Size = size});
             return post is null ? NotFound() : Ok(post);
         }
 
@@ -77,6 +77,7 @@ namespace SameApi.App.Controllers
             await _mediator.Send(new LikePostCommand { PostId = postId, Uid = uid }, ct);
             return Ok();
         }
+
         [HttpPatch("{postId}/unlike")]
         public async Task<IActionResult> UnlikePost(string postId, CancellationToken ct)
         {

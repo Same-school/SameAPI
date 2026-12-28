@@ -29,6 +29,7 @@ namespace SameApi.Db.Repository.Implementation
                 .Select(d => d.GetValue<string>("followedId"))
                 .ToList();
         }
+
         public async Task<bool> EmailExistsAsync(string? email)
         {
             var snap = await Collection.WhereEqualTo("email", email).Limit(1).GetSnapshotAsync();

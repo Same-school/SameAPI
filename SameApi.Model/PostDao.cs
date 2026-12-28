@@ -27,7 +27,7 @@ namespace SameApi.Model
         public int CommentsCount { get; set; }
 
         [FirestoreProperty("createdAt")]
-        public Timestamp CreatedAt { get; set; }
+        public Timestamp CreatedAt { get; set; } = new Timestamp();
 
         [FirestoreProperty("updatedAt")]
         public Timestamp UpdatedAt { get; set; }
@@ -36,7 +36,7 @@ namespace SameApi.Model
         public bool IsDeleted { get; set; }
 
         [FirestoreProperty("likeCount")]
-        public int? LikesCount { get; set; }
+        public int LikesCount { get; set; } = 0;
 
     }
 }
